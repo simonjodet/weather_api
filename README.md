@@ -107,7 +107,7 @@ And this Markup source code:
     <div class="item">
       <div class="meta"></div>
       <div class="content">
-        {% assign weatherCode = forecast.timelines.daily[0].values.weatherCodeMax | append: "" %}
+        {% assign weatherCode = forecast.data.timelines[0].intervals[0].values.weatherCodeMax | append: "" %}
         <span class="value value--medium"
           ><img class="image-dither" src="https://api.jodet.com/weather_icon/{{ weatherCode }}"
         /></span>
@@ -118,7 +118,7 @@ And this Markup source code:
       <div class="meta"></div>
       <div class="content">
         <span class="value value--medium"
-          >{{ forecast.timelines.daily[0].values.precipitationProbabilityAvg | number_with_delimiter: ' ', ',' }}%</span
+          >{{ forecast.data.timelines[0].intervals[0].values.precipitationProbabilityAvg | number_with_delimiter: ' ', ',' }}%</span
         >
         <span class="label label--medium">Chance de pluie</span>
       </div>
@@ -127,7 +127,7 @@ And this Markup source code:
       <div class="meta"></div>
       <div class="content">
         <span class="value value--large value--tnums"
-          >{{ forecast.timelines.daily[0].values.temperatureMin | number_with_delimiter: ' ', ','}}°</span
+          >{{ forecast.data.timelines[0].intervals[0].values.temperatureMin | number_with_delimiter: ' ', ','}}°</span
         >
         <span class="label label--medium">T° minimale</span>
       </div>
@@ -136,7 +136,7 @@ And this Markup source code:
       <div class="meta"></div>
       <div class="content">
         <span class="value value--large value--tnums"
-          >{{ forecast.timelines.daily[0].values.temperatureMax | number_with_delimiter: ' ', ','}}°</span
+          >{{ forecast.data.timelines[0].intervals[0].values.temperatureMax | number_with_delimiter: ' ', ','}}°</span
         >
         <span class="label label--medium">T° maximale</span>
       </div>
@@ -144,30 +144,30 @@ And this Markup source code:
     <div class="item">
       <div class="meta"></div>
       <div class="content">
-        {% assign weatherCode = forecast.timelines.daily[1].values.weatherCodeMax | append: "" %}
+        {% assign weatherCode = forecast.data.timelines[0].intervals[1].values.weatherCodeMax | append: "" %}
         <span class="label label--small">Demain</span>
         <span class="value value--medium"
           ><img class="image-dither" src="https://api.jodet.com/weather_icon/{{ weatherCode }}"
         /></span>
         <span class="label label--medium">
-          {{ forecast.timelines.daily[1].values.temperatureMin | round | number_with_delimiter: ' ', ','}}° | {{
-          forecast.timelines.daily[1].values.temperatureMax | round | number_with_delimiter: ' ', ','}}° | {{
-          forecast.timelines.daily[1].values.precipitationProbabilityAvg | round | number_with_delimiter: ' ', ','}}%
+          {{ forecast.data.timelines[0].intervals[1].values.temperatureMin | round | number_with_delimiter: ' ', ','}}° | {{
+          forecast.data.timelines[0].intervals[1].values.temperatureMax | round | number_with_delimiter: ' ', ','}}° | {{
+          forecast.data.timelines[0].intervals[1].values.precipitationProbabilityAvg | round | number_with_delimiter: ' ', ','}}%
         </span>
       </div>
     </div>
     <div class="item">
       <div class="meta"></div>
       <div class="content">
-        {% assign weatherCode = forecast.timelines.daily[1].values.weatherCodeMax | append: "" %}
+        {% assign weatherCode = forecast.data.timelines[0].intervals[1].values.weatherCodeMax | append: "" %}
         <span class="label label--small">Après-demain</span>
         <span class="value value--medium"
           ><img class="image-dither" src="https://api.jodet.com/weather_icon/{{ weatherCode }}"
         /></span>
         <span class="label label--medium">
-          {{ forecast.timelines.daily[2].values.temperatureMin | round | number_with_delimiter: ' ', ','}}° | {{
-          forecast.timelines.daily[2].values.temperatureMax | round | number_with_delimiter: ' ', ','}}° | {{
-          forecast.timelines.daily[2].values.precipitationProbabilityAvg | round | number_with_delimiter: ' ', ','}}%
+          {{ forecast.data.timelines[0].intervals[2].values.temperatureMin | round | number_with_delimiter: ' ', ','}}° | {{
+          forecast.data.timelines[0].intervals[2].values.temperatureMax | round | number_with_delimiter: ' ', ','}}° | {{
+          forecast.data.timelines[0].intervals[2].values.precipitationProbabilityAvg | round | number_with_delimiter: ' ', ','}}%
         </span>
       </div>
     </div>

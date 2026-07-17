@@ -89,7 +89,17 @@ app.get("/", async (request, response) => {
             return { netatmoDataResponse: "" };
           });
 
-        netatmo = netatmoDataResponse.body.devices;
+        console.log(`https://api.netatmo.com/api/getstationsdata?access_token=${netatmoAccessToken}`);
+        console.log(netatmoDataResponse);
+
+        try {
+          netatmo = netatmoDataResponse.body.devices;
+        } catch (e) {
+          netatmo =
+            netatmoDataResponse && netatmoDataResponse.error && netatmoDataResponse.error.message
+              ? netatmoDataResponse.error.message
+              : "Netatmo unknown error";
+        }
       }
     }
 
